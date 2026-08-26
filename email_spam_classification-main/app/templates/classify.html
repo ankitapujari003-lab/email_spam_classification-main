@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Classify Email</h2>
+    <label for="email-input">Email Content:</label>
+    <textarea id="email-input" rows="8" placeholder="Enter the email content to classify..."></textarea>
+    <div class="actions">
+        <button id="predict-btn" type="button">Classify Email</button>
+        <button id="clear-btn" type="button" class="secondary">Clear</button>
+    </div>
+    <div id="result-panel" class="result-panel hidden">
+        <p><strong>Result:</strong> <span id="result-label"></span></p>
+        <p><strong>Confidence:</strong> <span id="result-confidence"></span></p>
+    </div>
+    <p id="error-message" class="error hidden"></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/classify.js') }}"></script>
+{% endblock %}
